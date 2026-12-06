@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd9e8">
+  <title>One small gift for my beloved Zuzu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      --ink: #41365b;
+      --blue: #579fe8;
+      --pink: #ffd9e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 13%, #fff2f7 0 2%, transparent 2.4%),
+        radial-gradient(ellipse at 85% 78%, #ffe9f1 0 3%, transparent 3.4%),
+        linear-gradient(145deg, #ffe1ec, var(--pink) 52%, #ffcfe2);
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      padding: 48px 24px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .sticker-layer {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scattered-sticker {
+      position: absolute;
+      width: min(var(--sticker-size), 18vw);
+      max-height: 24vh;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgb(75 67 96 / 22%));
+      transform: rotate(var(--sticker-rotation));
+    }
+
+    .flower-border {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: absolute;
+      color: #4d9ce8;
+      font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      text-shadow: 0 2px 6px rgb(65 139 211 / 24%);
+    }
+
+    .flower:nth-child(3n + 2) { color: #68afeF; }
+    .flower:nth-child(3n) { color: #3e86d2; }
+    .flower:nth-child(4n + 1) { font-size: 3.4rem; }
+    .flower:nth-child(4n + 3) { font-size: 2.2rem; }
+
+    .flower:nth-child(1) { top: 2%; left: 3%; transform: rotate(-12deg); }
+    .flower:nth-child(2) { top: 8%; left: 15%; transform: rotate(14deg); }
+    .flower:nth-child(3) { top: 1%; left: 42%; transform: rotate(-8deg); }
+    .flower:nth-child(4) { top: 5%; right: 17%; transform: rotate(18deg); }
+    .flower:nth-child(5) { top: 2%; right: 3%; transform: rotate(-16deg); }
+    .flower:nth-child(6) { top: 18%; left: 7%; transform: rotate(12deg); }
+    .flower:nth-child(7) { top: 33%; left: 2%; transform: rotate(-20deg); }
+    .flower:nth-child(8) { top: 48%; left: 8%; transform: rotate(9deg); }
+    .flower:nth-child(9) { top: 63%; left: 2%; transform: rotate(-9deg); }
+    .flower:nth-child(10) { top: 79%; left: 7%; transform: rotate(17deg); }
+    .flower:nth-child(11) { top: 92%; left: 15%; transform: rotate(-13deg); }
+    .flower:nth-child(12) { bottom: 1%; left: 2%; transform: rotate(11deg); }
+    .flower:nth-child(13) { top: 14%; right: 7%; transform: rotate(-11deg); }
+    .flower:nth-child(14) { top: 29%; right: 2%; transform: rotate(15deg); }
+    .flower:nth-child(15) { top: 45%; right: 8%; transform: rotate(-18deg); }
+    .flower:nth-child(16) { top: 60%; right: 2%; transform: rotate(8deg); }
+    .flower:nth-child(17) { top: 76%; right: 7%; transform: rotate(-14deg); }
+    .flower:nth-child(18) { top: 90%; right: 14%; transform: rotate(12deg); }
+    .flower:nth-child(19) { bottom: 1%; right: 2%; transform: rotate(-10deg); }
+    .flower:nth-child(20) { top: 4%; left: 76%; transform: rotate(10deg); }
+    .flower:nth-child(21) { top: 96%; left: 39%; transform: rotate(-18deg); }
+    .flower:nth-child(22) { top: 97%; left: 61%; transform: rotate(15deg); }
+    .flower:nth-child(23) { top: 16%; left: 25%; transform: rotate(-8deg); }
+    .flower:nth-child(24) { top: 83%; right: 23%; transform: rotate(14deg); }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 620px);
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid rgb(255 255 255 / 72%);
+      border-radius: 30px;
+      background: rgb(255 248 251 / 78%);
+      box-shadow: 0 22px 65px rgb(143 82 113 / 15%);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #7881bd;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      font-weight: 500;
+    }
+
+    .intro {
+      margin: 12px 0 28px;
+      color: #756985;
+      line-height: 1.6;
+    }
+
+    .press-button,
+    .replay-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 38px;
+      background: linear-gradient(135deg, #8b8ce0, #6ea8e8);
+      box-shadow: 0 8px 20px rgb(104 127 203 / 28%);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .press-button:hover,
+    .replay-button:hover {
+      box-shadow: 0 11px 26px rgb(104 127 203 / 38%);
+      transform: translateY(-2px);
+    }
+
+    .press-button:focus-visible,
+    .replay-button:focus-visible {
+      outline: 3px solid #474f9b;
+      outline-offset: 4px;
+    }
+
+    .fade {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      place-items: center;
+      transition: opacity 1.8s ease;
+    }
+
+    .fade.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .message-screen {
+      display: grid;
+      width: min(900px, 100%);
+      min-height: 100%;
+      padding: 32px;
+      color: #fff;
+      text-align: center;
+      place-items: center;
+    }
+
+    .message {
+      max-width: 760px;
+      margin: 0;
+      opacity: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 6vw, 3.4rem);
+      line-height: 1.35;
+      transform: translateY(10px);
+      transition: opacity 900ms ease, transform 900ms ease;
+    }
+
+    .message.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .music-error {
+      max-width: 38ch;
+      margin: 0;
+      align-self: end;
+      color: rgb(255 255 255 / 62%);
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .replay-button {
+      align-self: start;
+      padding: 11px 26px;
+      font-size: .95rem;
+    }
+
+    .replay-button[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        min-height: 100svh;
+        padding: max(28px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: min(100%, 440px);
+        padding: clamp(28px, 8vw, 38px) 20px;
+        border-radius: 26px;
+      }
+
+      .eyebrow {
+        font-size: .72rem;
+        letter-spacing: .14em;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 9vw, 2.65rem);
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+
+      .intro {
+        max-width: 30ch;
+        margin: 14px auto 24px;
+        font-size: .98rem;
+      }
+
+      .press-button {
+        min-width: 170px;
+        min-height: 54px;
+      }
+
+      .flower:nth-child(n) {
+        font-size: clamp(1.35rem, 5vw, 1.8rem);
+      }
+
+      .scattered-sticker {
+        width: min(var(--sticker-size), 18vw);
+        max-height: 12vh;
+      }
+
+      .sticker-1 { left: 5% !important; right: auto !important; top: 5% !important; }
+      .sticker-2 { left: auto !important; right: 5% !important; top: 5% !important; }
+      .sticker-3 { left: 5% !important; right: auto !important; top: auto !important; bottom: 6% !important; }
+      .sticker-4 { left: auto !important; right: 5% !important; top: auto !important; bottom: 6% !important; }
+      .sticker-5 { left: 50% !important; right: auto !important; top: 10% !important; transform: translateX(-50%) rotate(var(--sticker-rotation)); }
+
+      .message-screen {
+        width: 100%;
+        min-height: 100svh;
+        padding: 24px;
+      }
+
+      .message {
+        max-width: 25ch;
+        font-size: clamp(1.8rem, 8vw, 2.7rem);
+        line-height: 1.4;
+      }
+
+      .replay-button {
+        min-height: 48px;
+        padding: 12px 24px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .page { padding-right: 12px; padding-left: 12px; }
+      .card { padding-right: 16px; padding-left: 16px; }
+      .scattered-sticker { width: min(var(--sticker-size), 16vw); }
+    }
+
+    @media (max-width: 600px) and (max-height: 700px) {
+      .page { padding-top: 20px; padding-bottom: 20px; }
+      .card { padding-top: 22px; padding-bottom: 22px; }
+      .intro { margin-top: 10px; margin-bottom: 18px; }
+    }
+
+    @media (hover: none) {
+      .press-button:hover,
+      .replay-button:hover {
+        box-shadow: 0 8px 20px rgb(104 127 203 / 28%);
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="flower-border" aria-hidden="true">
+      <span class="flower">✿</span><span class="flower">❀</span><span class="flower">✾</span>
+      <span class="flower">❁</span><span class="flower">✿</span><span class="flower">✽</span>
+      <span class="flower">✺</span><span class="flower">❀</span><span class="flower">✿</span>
+      <span class="flower">❁</span><span class="flower">✾</span><span class="flower">✽</span>
+      <span class="flower">✿</span><span class="flower">✺</span><span class="flower">❀</span>
+      <span class="flower">✾</span><span class="flower">✿</span><span class="flower">❁</span>
+      <span class="flower">✽</span><span class="flower">✺</span><span class="flower">❀</span>
+      <span class="flower">✿</span><span class="flower">✾</span><span class="flower">❁</span>
+    </div>
+
+    <div class="sticker-layer" id="sticker-layer" aria-hidden="true"></div>
+
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">made just for you</p>
+      <h1 id="page-title">One small gift for my beloved Zuzu</h1>
+      <p class="intro">And when life feels rough, I want you to know how much you mean to me.</p>
+      <button class="press-button" id="press-button" type="button">press me</button>
+    </section>
+  </main>
+
+  <section class="fade" id="fade" aria-label="A message for you" aria-hidden="true">
+    <div class="message-screen">
+      <p class="message" id="message" aria-live="polite"></p>
+      <button class="replay-button" id="replay-button" type="button" hidden>Read them again</button>
+      <p class="music-error" id="music-error" role="status" hidden></p>
+    </div>
+  </section>
+
+  <audio id="background-music" preload="none" loop></audio>
+
+  <script>
+    // Replace these with your own messages. Each one stays on screen for 4 seconds.
+    const messages = [
+      "When you're having a rough time.. remember that I'm here for you.",
+      "If you feel like your body is ugly today, remember that I love every inch of you.",
+      "When you feel overwhelmed, remember that you are strong and capable.",
+      "When life feels too hard to manage, i'll be here to help you through it.",
+      "And if everybody will be against you, remember that I will burn the world for you.",
+      "Whenever you don't feel worthy enough, remember that you are the only one worthy in my eyes.",
+      "When you feel like you can't do it, remember that I believe in you.",
+      "And when you feel like you can't go on, remember that I will be your strength.",
+      "I love you, zuzu, to the moon and back, and I will always be here for you."
+    ];
+
+    const pressButton = document.querySelector("#press-button");
+    const fade = document.querySelector("#fade");
+    const message = document.querySelector("#message");
+    const replayButton = document.querySelector("#replay-button");
+    const backgroundMusic = document.querySelector("#background-music");
+    const musicError = document.querySelector("#music-error");
+    const stickerLayer = document.querySelector("#sticker-layer");
+    const stickerFiles = [
+      "sticker-1.png",
+      "sticker-2.png",
+      "sticker-3.png",
+      "sticker-4.png",
+      "sticker-5.png"
+    ];
+    const stickerPositions = [
+      { left: "5%", top: "11%" },
+      { right: "7%", top: "15%" },
+      { left: "4%", top: "68%" },
+      { right: "5%", top: "70%" },
+      { left: "19%", top: "8%" },
+      { right: "18%", top: "9%" },
+      { left: "17%", top: "79%" },
+      { right: "17%", top: "80%" },
+      { left: "2%", top: "42%" },
+      { right: "2%", top: "43%" }
+    ];
+    let messageTimer;
+    let transitionTimer;
+    let sequenceStarted = false;
+
+    backgroundMusic.src = "music/background.mp3";
+    backgroundMusic.volume = 0.35;
+
+    stickerFiles.forEach((filename, index) => {
+      const image = document.createElement("img");
+      const position = stickerPositions[index];
+      image.className = `scattered-sticker sticker-${index + 1}`;
+      image.src = `stickers/${filename}`;
+      image.alt = "";
+      image.style.left = position.left || "auto";
+      image.style.right = position.right || "auto";
+      image.style.top = position.top;
+      image.style.setProperty("--sticker-size", `${90 + (index % 4) * 18}px`);
+      image.style.setProperty("--sticker-rotation", `${(index % 5 - 2) * 7}deg`);
+      image.addEventListener("error", () => image.remove(), { once: true });
+      stickerLayer.append(image);
+    });
+
+    function showMessage(index) {
+      message.classList.remove("is-visible");
+      messageTimer = window.setTimeout(() => {
+        if (index >= messages.length) {
+          replayButton.hidden = false;
+          sequenceStarted = false;
+          return;
+        }
+
+        message.textContent = messages[index];
+        message.classList.add("is-visible");
+        messageTimer = window.setTimeout(() => showMessage(index + 1), 4000);
+      }, 900);
+    }
+
+    function startSequence() {
+      if (sequenceStarted || messages.length === 0) return;
+
+      sequenceStarted = true;
+      replayButton.hidden = true;
+      musicError.hidden = true;
+      message.classList.remove("is-visible");
+      fade.classList.add("is-visible");
+      fade.setAttribute("aria-hidden", "false");
+
+      backgroundMusic.play().catch((error) => {
+        console.error("Background music could not be played.", error);
+        musicError.textContent = "Could not play the song. Check that music/background.mp3 exists and is playable.";
+        musicError.hidden = false;
+      });
+
+      transitionTimer = window.setTimeout(() => showMessage(0), 1900);
+    }
+
+    pressButton.addEventListener("click", startSequence);
+    replayButton.addEventListener("click", () => {
+      window.clearTimeout(messageTimer);
+      window.clearTimeout(transitionTimer);
+      startSequence();
+    });
+  </script>
+</body>
+</html>
